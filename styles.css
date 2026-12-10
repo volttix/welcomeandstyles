@@ -330,9 +330,9 @@ body[data-platform='darwin'] .titlebar { padding: 0 10px 0 82px; }
 .side-scroll { margin: 0 -6px; padding: 0 6px; }
 .side-title { display: flex; align-items: center; justify-content: space-between; padding: 14px 10px 6px; font-size: .92rem; color: #858585; font-weight: 400; text-transform: none; letter-spacing: 0; } .side-title-btn { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; color: #7d7d7d; } .side-title-btn:hover { background: #262626; color: var(--text); }
 .proj-row { display: flex; align-items: center; gap: 9px; width: 100%; height: 30px; padding: 0 10px; border-radius: 8px; color: #d4d4d4; font-size: 1rem; } .proj-row:hover { background: #232323; } .proj-row svg { color: #b4b4b4; flex: none; } .proj-row.active { color: var(--text); }
-.thread { position: relative; display: flex; align-items: center; gap: 9px; height: 29px; padding: 0 8px 0 10px; border-radius: 8px; cursor: pointer; color: #c9c9c9; } .thread:hover { background: #232323; } .thread.active { background: #262626; color: var(--text); }
-.thread-ico { width: 15px; display: grid; place-items: center; color: #7a7a7a; flex: none; } .thread-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .98rem; } .thread-time { font-size: .76rem; color: #666; flex: none; } .thread-del { display: none; width: 22px; height: 22px; place-items: center; border-radius: 6px; color: #8a8a8a; flex: none; } .thread:hover .thread-time { display: none; } .thread:hover .thread-del { display: grid; } .thread-del:hover { color: var(--red); background: #2e2e2e; }
-.thread-empty { padding: 4px 10px 6px 34px; color: #666; font-size: .9rem; } .thread-sub { padding: 10px 10px 4px 34px; font-size: .78rem; color: #6a6a6a; }
+.session { position: relative; display: flex; align-items: center; gap: 9px; height: 29px; padding: 0 8px 0 10px; border-radius: 8px; cursor: pointer; color: #c9c9c9; } .session:hover { background: #232323; } .session.active { background: #262626; color: var(--text); }
+.session-ico { width: 15px; display: grid; place-items: center; color: #7a7a7a; flex: none; } .session-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .98rem; } .session-time { font-size: .76rem; color: #666; flex: none; } .session-del { display: none; width: 22px; height: 22px; place-items: center; border-radius: 6px; color: #8a8a8a; flex: none; } .session:hover .session-time { display: none; } .session:hover .session-del { display: grid; } .session-del:hover { color: var(--red); background: #2e2e2e; }
+.session-empty { padding: 4px 10px 6px 34px; color: #666; font-size: .9rem; } .session-sub { padding: 10px 10px 4px 34px; font-size: .78rem; color: #6a6a6a; }
 .sidebar-foot { border-top: 0; padding-top: 4px; }
 
 /* ---------- chat ---------- */
@@ -910,13 +910,69 @@ body[data-platform='darwin'] .titlebar {
   }
 }
 
+/* =========================================
+   NEXTC THEME SYSTEM
+   ========================================= */
 
-/* =========================================================
-   NEXTC THEMES
-   ========================================================= */
+/* FOREST — default light */
+:root,
+:root[data-theme="forest"] {
+  color-scheme: light;
+  --bg: #f3f5ef;
+  --panel: #eaf0e6;
+  --main: #f8f9f5;
+  --raised: #e7ede3;
+  --raised2: #dce5d8;
+  --hover: #dce6d9;
+  --border: #d5dfd1;
+  --border-strong: #c3d1bf;
+  --text: #263b2c;
+  --text-2: #465b4a;
+  --muted: #718071;
+  --dim: #929d8e;
+  --primary: #45634d;
+  --primary-ink: #ffffff;
+}
+
+/* EMBER — warm dark */
+:root[data-theme="ember"] {
+  color-scheme: dark;
+  --bg: #211f1c;
+  --panel: #282520;
+  --main: #302c26;
+  --raised: #39342e;
+  --raised2: #423b33;
+  --hover: #4a4239;
+  --border: #494239;
+  --border-strong: #5b5044;
+  --text: #eee5d9;
+  --text-2: #c9bdad;
+  --muted: #a49787;
+  --dim: #827668;
+  --primary: #b69a7b;
+  --primary-ink: #211f1c;
+}
+
+/* SEPIA — soft parchment */
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f4f0e7;
+  --panel: #eee8dc;
+  --main: #f8f5ed;
+  --raised: #eae3d5;
+  --raised2: #e1d8c8;
+  --hover: #e5dccd;
+  --border: #ded4c2;
+  --border-strong: #cfc2ad;
+  --text: #493f33;
+  --text-2: #66594a;
+  --muted: #8a7b68;
+  --dim: #a69884;
+  --primary: #927d62;
+  --primary-ink: #ffffff;
+}
 
 /* GRAPHITE — neutral monochrome */
-:root,
 :root[data-theme="graphite"] {
   color-scheme: dark;
   --bg: #101010;
@@ -933,25 +989,6 @@ body[data-platform='darwin'] .titlebar {
   --dim: #696969;
   --primary: #eeeeee;
   --primary-ink: #111111;
-}
-
-/* MIDNIGHT — blue-black */
-:root[data-theme="midnight"] {
-  color-scheme: dark;
-  --bg: #0c1119;
-  --panel: #101722;
-  --main: #141d29;
-  --raised: #1a2533;
-  --raised2: #202d3d;
-  --hover: #263447;
-  --border: #263344;
-  --border-strong: #35465a;
-  --text: #edf2f8;
-  --text-2: #b6c2d1;
-  --muted: #8494a8;
-  --dim: #617186;
-  --primary: #edf2f8;
-  --primary-ink: #101722;
 }
 
 /* OBSIDIAN — violet-black */
@@ -973,42 +1010,35 @@ body[data-platform='darwin'] .titlebar {
   --primary-ink: #15121b;
 }
 
-/* LIGHT — clean white */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #ffffff;
-  --panel: #fafafa;
-  --main: #ffffff;
-  --raised: #f5f5f5;
-  --raised2: #eeeeee;
-  --hover: #e9e9e9;
-  --border: #e5e5e5;
-  --border-strong: #d4d4d4;
-  --text: #171717;
-  --text-2: #444444;
-  --muted: #737373;
-  --dim: #929292;
-  --primary: #202020;
-  --primary-ink: #ffffff;
+/* Theme previews */
+.theme-preview-forest {
+  background: #f3f5ef;
+}
+.theme-preview-forest span {
+  background: #d5e1d1;
+}
+.theme-preview-forest span:first-child {
+  background: #45634d;
 }
 
-/* LIGHT GRAPHITE — softer neutral */
-:root[data-theme="light-graphite"] {
-  color-scheme: light;
-  --bg: #eeeeee;
-  --panel: #f4f4f4;
-  --main: #fafafa;
-  --raised: #eeeeee;
-  --raised2: #e6e6e6;
-  --hover: #dedede;
-  --border: #dedede;
-  --border-strong: #cccccc;
-  --text: #202020;
-  --text-2: #505050;
-  --muted: #777777;
-  --dim: #969696;
-  --primary: #202020;
-  --primary-ink: #ffffff;
+.theme-preview-ember {
+  background: #211f1c;
+}
+.theme-preview-ember span {
+  background: #39342e;
+}
+.theme-preview-ember span:first-child {
+  background: #b69a7b;
+}
+
+.theme-preview-sepia {
+  background: #f4f0e7;
+}
+.theme-preview-sepia span {
+  background: #e1d8c8;
+}
+.theme-preview-sepia span:first-child {
+  background: #927d62;
 }
 
 /* Shared theme-aware surfaces */
@@ -1036,13 +1066,13 @@ body,
 
 .side-item,
 .proj-row,
-.thread,
+.session,
 .panel-title {
   color: var(--text-2);
 }
 
 .side-item:hover,
-.thread:hover,
+.session:hover,
 .proj-row:hover,
 .ph-btn:hover {
   background: var(--hover);
@@ -1244,7 +1274,7 @@ select,
 .theme-preview-graphite {
   --preview-side: #101010;
   --preview-main: #292929;
-  --preview-accent: #a78bfa;
+  --preview-accent: #a3a3a3;
   background: #1d1d1d;
 }
 
@@ -1265,7 +1295,7 @@ select,
 .theme-preview-light {
   --preview-side: #e8e8e8;
   --preview-main: #ffffff;
-  --preview-accent: #a78bfa;
+  --preview-accent: #a3a3a3;
   background: #f5f5f5;
 }
 
@@ -1285,8 +1315,8 @@ select,
   border-color: var(--border);
 }
 
-:root[data-theme="light"] .thread.active,
-:root[data-theme="light-graphite"] .thread.active,
+:root[data-theme="light"] .session.active,
+:root[data-theme="light-graphite"] .session.active,
 :root[data-theme="light"] .side-item.active,
 :root[data-theme="light-graphite"] .side-item.active {
   background: var(--raised2);
@@ -1380,7 +1410,7 @@ select,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .panel-title,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .side-item,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .proj-row,
-:root:is([data-theme='light'], [data-theme='light-graphite']) .thread,
+:root:is([data-theme='light'], [data-theme='light-graphite']) .session,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .under-item {
   color: var(--text);
 }
@@ -1432,7 +1462,7 @@ select,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .side-item.active,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .tool-btn.active,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .proj-row.active,
-:root:is([data-theme='light'], [data-theme='light-graphite']) .thread.active,
+:root:is([data-theme='light'], [data-theme='light-graphite']) .session.active,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .ph-btn.active,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .rt.active,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .file-row.sel,
@@ -1447,7 +1477,7 @@ select,
 
 :root:is([data-theme='light'], [data-theme='light-graphite']) .side-item:hover,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .proj-row:hover,
-:root:is([data-theme='light'], [data-theme='light-graphite']) .thread:hover,
+:root:is([data-theme='light'], [data-theme='light-graphite']) .session:hover,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .tool-btn:hover,
 :root:is([data-theme='light'], [data-theme='light-graphite']) .ph-btn:hover {
   background: var(--hover);
@@ -1574,7 +1604,7 @@ select,
   outline-color: var(--text);
 }
 
-/* Compact new-thread empty state */
+/* Compact new-session empty state */
 .chat-empty {
   margin: 5vh auto 0;
   padding: 12px 20px 20px;
@@ -1713,4 +1743,328 @@ select,
   .tb-new span {
     display: none;
   }
+}
+
+
+/* ==========================================================
+   NEXTC — GLOBAL THEME FIX
+   Makes every major interface surface respect theme tokens.
+   ========================================================== */
+
+html {
+  color-scheme: light;
+}
+
+:root[data-theme="ember"],
+:root[data-theme="graphite"],
+:root[data-theme="obsidian"] {
+  color-scheme: dark;
+}
+
+body,
+.shell,
+.body,
+.titlebar,
+.sidebar,
+.main,
+.panel,
+.statusbar {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.main {
+  background: var(--main);
+  border-color: var(--border);
+}
+
+.titlebar,
+.panel-head,
+.statusbar,
+.settings-nav,
+.setting-row {
+  border-color: var(--border);
+}
+
+.panel-title,
+.side-item,
+.proj-row,
+.session,
+.side-title,
+.project-chip,
+.under-item {
+  color: var(--text-2);
+}
+
+.side-item svg,
+.proj-row svg {
+  color: var(--muted);
+}
+
+.side-item:hover,
+.proj-row:hover,
+.session:hover,
+.tool-btn:hover,
+.tb-btn:hover,
+.side-title-btn:hover,
+.ph-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.side-item.active,
+.session.active,
+.tool-btn.active,
+.ph-btn.active,
+.tab.active {
+  background: var(--raised2);
+  color: var(--text);
+}
+
+.sidebar .side-search,
+.tb-search,
+.composer,
+.project-chip,
+.msg-user,
+.tool,
+.tool-body,
+.term,
+.terminal,
+.codeblock,
+.codeblock-bar,
+.inline-code,
+.flow-note,
+.tasklist,
+.recent,
+.setup,
+.finding,
+.check-row,
+.sev-card,
+.score,
+.role-card,
+.assign,
+.agent-run,
+.lease,
+.agent-hist,
+.prov,
+.memory-preview,
+.explain,
+.map-note,
+.map-hint {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.sidebar .side-search input,
+.tb-search,
+.composer textarea,
+.quick input {
+  background: transparent;
+  color: var(--text);
+}
+
+input,
+textarea,
+select {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.btn,
+.ph-btn,
+.tabs,
+.popover,
+.quick,
+.toast,
+.badge,
+.chip,
+.pill,
+.capture {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn:hover:not(:disabled),
+.popover-item:hover,
+.popover-item.sel,
+.recent-row:hover,
+.project-chip:hover,
+.pill:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.btn-primary,
+.send,
+.send.stop {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled),
+.send:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-ghost,
+.btn-quiet {
+  background: transparent;
+  color: var(--text);
+}
+
+.composer {
+  border-radius: 22px;
+}
+
+.composer:focus-within,
+.sidebar .side-search:focus-within {
+  border-color: var(--accent);
+}
+
+.composer textarea::placeholder {
+  color: var(--muted);
+}
+
+.composer-under,
+.session-time,
+.session-empty,
+.session-sub,
+.msg-label,
+.ring {
+  color: var(--muted);
+}
+
+.mode-ico,
+.slash-ico {
+  background: var(--raised2);
+  color: var(--text);
+}
+
+.tool,
+.tool-body,
+.codeblock,
+.codeblock-bar,
+.approval-code,
+.approval-diff,
+.terminal,
+.term-body {
+  border-color: var(--border);
+}
+
+.right,
+.map-side,
+.memory-side {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+.view-header,
+.diff-head,
+.changes-scope,
+.changes-bulk,
+.viewer-head,
+.map-bar,
+.terminal-head,
+.commit-box,
+.term-input {
+  border-color: var(--border);
+}
+
+.explorer-side,
+.changes-side,
+.flow-side,
+.replay-side,
+.recent,
+.principles > div {
+  border-color: var(--border);
+}
+
+.settings-nav .tabs {
+  background: transparent;
+}
+
+.settings-nav .tab.active {
+  background: var(--raised2);
+}
+
+.statusbar {
+  color: var(--muted);
+}
+
+.sb-item,
+.statusbar .branch-chip,
+.branch-chip {
+  color: var(--text-2);
+}
+
+.sb-item:hover,
+.statusbar .branch-chip:hover,
+.branch-chip:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.popover,
+.quick {
+  background: var(--raised2);
+  border-color: var(--border-strong);
+}
+
+.popover-note,
+.popover-search,
+.popover-foot {
+  border-color: var(--border);
+}
+
+.overlay {
+  background: rgba(0, 0, 0, .45);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-color: var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.welcome-lead,
+.chat-empty p {
+  color: var(--muted);
+}
+
+.file-row.sel,
+.tree-row.sel,
+.flow-item.sel,
+.run-item.sel {
+  background: var(--hover);
+}
+
+.plan {
+  background: var(--raised2);
+  border-color: var(--border-strong);
+}
+
+.plan-head,
+.explain-head {
+  color: var(--text);
+}
+
+.terminal,
+.term {
+  background: var(--main);
+}
+
+.memory-preview {
+  background: var(--panel);
 }
